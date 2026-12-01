@@ -20,14 +20,16 @@ Cada seção `## <grupo>` é o escopo de um agente. O agente lê "Regras gerais"
 
 ### Severidade
 
-| Nível | Critério |
-|---|---|
-| CRITICAL | Expõe dados ou sistema (injeção, segredo no código, senha recuperável, endpoint destrutivo aberto) ou anula a separação de responsabilidades (God Class) |
-| HIGH | Viola MVC/SOLID a ponto de impedir teste isolado ou manutenção segura (regra no controller, query na rota, estado global, acoplamento rígido, dado inconsistente) |
-| MEDIUM | Duplicação, performance moderada, validação ou tratamento de erro ausente, API deprecated que vai quebrar |
-| LOW | Legibilidade, nomes, magic numbers, logs com `print`, código morto |
+Escala baseada em problemas de MVC e SOLID:
 
-- Use a severidade padrão do ID. Só a mude quando a linha `Ajuste` do ID permitir.
+| Nível | Critério | Exemplos |
+|---|---|---|
+| CRITICAL | Falha grave de arquitetura ou segurança que impede o funcionamento correto, expõe dados sensíveis ou viola completamente a separação de responsabilidades | Credenciais hardcoded, SQL Injection, God Class com banco de dados, lógica complexa e roteamento no mesmo arquivo |
+| HIGH | Forte violação do padrão MVC ou de princípios SOLID que dificulta muito a manutenção e os testes | Lógica de negócio pesada dentro de controllers, forte acoplamento sem injeção de dependência, estado global mutável em toda a aplicação |
+| MEDIUM | Problema de padronização, duplicação de código ou gargalo de performance moderado | Query N+1, uso inadequado de middlewares, validação ausente nas rotas |
+| LOW | Melhoria de legibilidade | Nomes de variáveis ruins, magic numbers soltos pelo código |
+
+- A severidade padrão de cada ID já aplica esta escala. Use-a; só a mude quando a linha `Ajuste` do ID permitir.
 - Na dúvida entre dois níveis, escolha o menor e explique na descrição.
 
 ### Formato de retorno
