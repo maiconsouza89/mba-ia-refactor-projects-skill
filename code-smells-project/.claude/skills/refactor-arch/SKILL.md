@@ -98,11 +98,28 @@ Não acrescente ao prompt nada que você saiba ou suponha sobre o projeto. Aguar
    - a severidade diferir da padrão sem uma `Ajuste` do ID que a justifique.
 2. Mesmo trecho (`arquivo:linha`) reportado por grupos diferentes: fique com o de maior severidade; empate, com o mais específico.
 3. Linhas de código: some `wc -l` dos arquivos `fonte` do inventário.
-4. Ordene: CRITICAL → HIGH → MEDIUM → LOW; dentro da severidade, por arquivo e linha.
-5. Preencha `<SKILL>/templates/auditoria.md`. Em `Description`, inclua o trecho de `Evidence` entre crases.
-6. Guarde a lista consolidada, com os IDs: a Fase 3 parte dela.
 
-### Passo 3 — Imprimir e parar
+### Passo 3 — Selecionar por impacto arquitetural
+
+O relatório traz só os achados que mais pesam na migração para MVC, não a lista completa. Leia a seção "Índice" de `<SKILL>/references/anti-patterns.md`: a coluna `Prioridade` ordena os IDs por impacto arquitetural (1 = maior).
+
+1. Separe a lista consolidada em três faixas pela severidade final: CRITICAL/HIGH, MEDIUM, LOW.
+2. Em cada faixa, ordene por `Prioridade`. Empate: o achado que cita mais linhas ou ocorrências em `File`; persistindo, por arquivo e linha.
+3. Escolha, nessa ordem, até a cota da faixa. Não repita um ID enquanto houver na faixa um ID ainda não escolhido.
+
+   | Faixa | Cota |
+   |---|---|
+   | CRITICAL / HIGH | 3 (mínimo 1) |
+   | MEDIUM | 2 |
+   | LOW | 2 |
+
+4. Havendo achado DEP-01 e nenhum escolhido, inclua o DEP-01 de maior severidade na faixa dele, numa vaga livre ou no lugar do último escolhido: o relatório sempre mostra a detecção de APIs deprecated quando ela existe.
+5. Faixa abaixo da cota: reenvie aos subagents com `SendMessage`, pedindo achados adicionais daquela severidade nos IDs do grupo, com as mesmas regras de evidência; valide-os como no Passo 2 e repita a escolha. Se ainda faltar, siga com o que houver. Nunca altere a severidade de um achado para preencher cota.
+6. Ordene os escolhidos: CRITICAL → HIGH → MEDIUM → LOW; dentro da severidade, por `Prioridade`.
+7. Preencha `<SKILL>/templates/auditoria.md` somente com os escolhidos. Em `Description`, inclua o trecho de `Evidence` entre crases. Em `Recommendation`, nomeie a camada MVC de destino.
+8. Guarde a lista escolhida, com os IDs: a Fase 3 parte dela.
+
+### Passo 4 — Imprimir e parar
 
 Imprima somente o bloco preenchido de `auditoria.md`, terminando na pergunta `Phase 2 complete. Proceed with refactoring (Phase 3)? [y/n]`. Nada depois.
 

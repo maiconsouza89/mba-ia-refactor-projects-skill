@@ -40,7 +40,7 @@ File: <arquivo>:<linhas>
 Evidence: `<trecho literal>`
 Description: <o que acontece neste código, citando nomes reais>
 Impact: <consequência concreta>
-Recommendation: <transformação a aplicar; para DEP-*, a API moderna equivalente>
+Recommendation: <transformação a aplicar, nomeando a camada MVC de destino (model, view, controller, middleware ou config); para DEP-*, a API moderna equivalente>
 ```
 
 Se a seção não tiver nenhum achado, responda `Nenhum achado em <grupo>.`
@@ -482,34 +482,36 @@ Ajuste: HIGH se a API já foi removida na versão instalada ou no intervalo perm
 
 ## Índice
 
-| ID | Nome | Severidade padrão | Grupo |
-|---|---|---|---|
-| SEC-01 | SQL/NoSQL Injection | CRITICAL | A |
-| SEC-02 | Segredo hardcoded | CRITICAL | A |
-| SEC-03 | Senha recuperável | CRITICAL | A |
-| SEC-05 | Operação privilegiada sem controle de acesso | CRITICAL | A |
-| SEC-04 | Exposição de dados sensíveis | HIGH | A |
-| SEC-06 | Configuração insegura de runtime | HIGH | A |
-| ARC-01 | God Class / God Module | CRITICAL | B |
-| ARC-02 | Regra de negócio no controller | HIGH | B |
-| ARC-03 | Acesso a dados fora do model | HIGH | B |
-| ARC-04 | Estado global mutável | HIGH | B |
-| ARC-05 | Acoplamento sem injeção de dependência | HIGH | B |
-| ARC-06 | Efeito colateral acoplado | MEDIUM | B |
-| ARC-07 | Configuração espalhada | MEDIUM | B |
-| DAT-03 | Falta de transação e integridade | HIGH | C |
-| DAT-01 | Query N+1 | MEDIUM | C |
-| DAT-02 | Filtragem em memória | MEDIUM | C |
-| DAT-04 | Callback hell | MEDIUM | C |
-| DAT-05 | Recurso de banco mal gerenciado | MEDIUM | C |
-| ROB-01 | Erro genérico ou silencioso | MEDIUM | D |
-| ROB-02 | Validação ausente | MEDIUM | D |
-| ROB-03 | Sem error handler central | MEDIUM | D |
-| ROB-04 | Contrato HTTP incorreto | LOW | D |
-| QUA-01 | Código duplicado | MEDIUM | E |
-| QUA-02 | Magic numbers e strings | LOW | E |
-| QUA-03 | Nomes pouco descritivos | LOW | E |
-| QUA-04 | Log com print/console | LOW | E |
-| QUA-05 | Código morto | LOW | E |
-| QUA-06 | Função longa | LOW | E |
-| DEP-01 | API deprecated | MEDIUM | F |
+Lido pelo orquestrador na seleção (Fase 2, Passo 3). `Prioridade` ordena os IDs pelo impacto na migração para MVC (1 = maior): primeiro o que define as camadas (God Class, query na rota, regra no controller, acoplamento, estado global), depois o que muda o contrato de uma camada (model seguro, middleware de auth, config, serialização, erro central), por fim o que é local a uma função.
+
+| Prioridade | ID | Nome | Severidade padrão | Grupo |
+|---|---|---|---|---|
+| 1 | ARC-01 | God Class / God Module | CRITICAL | B |
+| 2 | ARC-03 | Acesso a dados fora do model | HIGH | B |
+| 3 | ARC-02 | Regra de negócio no controller | HIGH | B |
+| 4 | ARC-05 | Acoplamento sem injeção de dependência | HIGH | B |
+| 5 | ARC-04 | Estado global mutável | HIGH | B |
+| 6 | DAT-03 | Falta de transação e integridade | HIGH | C |
+| 7 | SEC-01 | SQL/NoSQL Injection | CRITICAL | A |
+| 8 | SEC-05 | Operação privilegiada sem controle de acesso | CRITICAL | A |
+| 9 | SEC-02 | Segredo hardcoded | CRITICAL | A |
+| 10 | SEC-03 | Senha recuperável | CRITICAL | A |
+| 11 | SEC-04 | Exposição de dados sensíveis | HIGH | A |
+| 12 | ROB-03 | Sem error handler central | MEDIUM | D |
+| 13 | ARC-07 | Configuração espalhada | MEDIUM | B |
+| 14 | ARC-06 | Efeito colateral acoplado | MEDIUM | B |
+| 15 | DAT-04 | Callback hell | MEDIUM | C |
+| 16 | ROB-02 | Validação ausente | MEDIUM | D |
+| 17 | QUA-01 | Código duplicado | MEDIUM | E |
+| 18 | DAT-05 | Recurso de banco mal gerenciado | MEDIUM | C |
+| 19 | DAT-01 | Query N+1 | MEDIUM | C |
+| 20 | DAT-02 | Filtragem em memória | MEDIUM | C |
+| 21 | ROB-01 | Erro genérico ou silencioso | MEDIUM | D |
+| 22 | SEC-06 | Configuração insegura de runtime | HIGH | A |
+| 23 | DEP-01 | API deprecated | MEDIUM | F |
+| 24 | ROB-04 | Contrato HTTP incorreto | LOW | D |
+| 25 | QUA-06 | Função longa | LOW | E |
+| 26 | QUA-02 | Magic numbers e strings | LOW | E |
+| 27 | QUA-04 | Log com print/console | LOW | E |
+| 28 | QUA-03 | Nomes pouco descritivos | LOW | E |
+| 29 | QUA-05 | Código morto | LOW | E |

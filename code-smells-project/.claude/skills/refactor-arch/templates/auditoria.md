@@ -7,8 +7,9 @@ Rótulos em inglês, valores em português, colunas alinhadas.
 | Project | Nome da pasta raiz do projeto |
 | Stack | `<Language> + <Framework>` da Fase 1 |
 | Files | `<N> analyzed` da Fase 1; `~<L> lines of code` somando as linhas dos arquivos-fonte |
-| Summary | Contagem de findings por severidade; severidade sem finding aparece com `0` |
-| Findings | Ordem: CRITICAL → HIGH → MEDIUM → LOW; dentro da mesma severidade, por arquivo e linha |
+| Summary | Contagem dos findings selecionados por severidade; severidade sem finding aparece com `0` |
+| Findings | Só os selecionados por impacto arquitetural (Fase 2, Passo 3). Ordem: CRITICAL → HIGH → MEDIUM → LOW; dentro da mesma severidade, por `Prioridade` do Índice |
+| Recommendation | Transformação a aplicar, nomeando a camada MVC de destino (model, view, controller, middleware ou config) |
 | File | `<arquivo>:<linha>` ou `<arquivo>:<início>-<fim>` |
 | Total | Soma dos findings; igual à soma do Summary |
 
