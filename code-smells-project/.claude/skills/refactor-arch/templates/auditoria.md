@@ -9,11 +9,12 @@ Rótulos em inglês, valores em português, colunas alinhadas.
 | Files | `<N> analyzed` da Fase 1; `~<L> lines of code` somando as linhas dos arquivos-fonte |
 | Summary | Contagem dos findings selecionados por severidade; severidade sem finding aparece com `0` |
 | Findings | Só os selecionados por impacto arquitetural (Fase 2, Passo 3). Ordem: CRITICAL → HIGH → MEDIUM → LOW; dentro da mesma severidade, por `Prioridade` do Índice |
+| ID | ID do anti-pattern em `references/anti-patterns.md` (ex.: `ARC-01`), no cabeçalho do finding |
 | Recommendation | Transformação a aplicar, nomeando a camada MVC de destino (model, view, controller, middleware ou config) |
 | File | `<arquivo>:<linha>` ou `<arquivo>:<início>-<fim>` |
 | Total | Soma dos findings; igual à soma do Summary |
 
-Repita o bloco `### [<SEVERIDADE>] ...` para cada finding.
+Repita o bloco `### [<SEVERIDADE>] <ID> — ...` para cada finding.
 
 ```
 ================================
@@ -28,7 +29,7 @@ CRITICAL: <n> | HIGH: <n> | MEDIUM: <n> | LOW: <n>
 
 ## Findings
 
-### [<SEVERIDADE>] <nome do anti-pattern>
+### [<SEVERIDADE>] <ID> — <nome do anti-pattern>
 File: <arquivo>:<linha ou início-fim>
 Description: <o que foi encontrado, com evidência concreta>
 Impact: <consequência para manutenção, segurança ou testes>
